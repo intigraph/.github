@@ -32,4 +32,4 @@ The full roadmap, with a timeline and links to the designs, is in
 - Install the stack with [Tambo](https://github.com/intigraph/tambo).
 - Read the paper: [arXiv 2608.16813](https://arxiv.org/abs/2608.16813).
 - Talk to us in [Discussions](https://github.com/intigraph/community/discussions).
-- The company site is [intigraph.ai](https://intigraph.ai).
+- The organization's site is [intigraph.ai](https://intigraph.ai).
