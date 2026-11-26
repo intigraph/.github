@@ -22,6 +22,10 @@ flowchart LR
     F -. "feeds the next request" .-> A
 ```
 
+The stack follows the holon model being worked out in the [W3C Holon Community Group](https://www.w3.org/community/holon/), which Intigraph takes part in. In the group's working terms, applied to this stack:
+
+> A holon is defined by its boundary. Its interior holds knowledge, events with fluents, and constraints, and outsiders see only a projection chosen by agent, context, time slice and credentials. A task pendant is exactly such a projection, and a file written from one is another.
+
 Three ideas shape the six months:
 
 1. **Separate stores, one view.** Each named graph gets its own store file and writer.
