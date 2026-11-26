@@ -100,6 +100,16 @@ gantt
 | Tambo | Debian and Homebrew packages. | [roadmap](https://github.com/intigraph/tambo/blob/main/docs/book/src/roadmap.md) |
 | Whole stack | The clean-machine test grows from the tools to a working crew: the stack, one agent and one domain running in fifteen minutes. | [tambo](https://github.com/intigraph/tambo) |
 
+## Sources
+
+The ideas above lean on work by others. These are the places to check them.
+
+- **Holon model.** [W3C Holon Community Group](https://www.w3.org/community/holon/) and its [repository](https://github.com/w3c-cg/holon). The wording of the quote follows Kurt Cagle's posts [What is a holon, exactly](https://theholonicweb.substack.com/p/what-is-a-holon-exactly) and [Holons are not graphs](https://theholonicweb.substack.com/p/holons-are-not-graphs), which the author marks as working definitions.
+- **Commands.** [W3C Web of Things Thing Description](https://www.w3.org/TR/wot-thing-description/) for the shape of an action; the [Model Context Protocol](https://modelcontextprotocol.io/specification/latest) for tool definitions.
+- **Policy.** [ODRL 2.2](https://www.w3.org/TR/odrl-model/) as the alignment target; [SHACL](https://www.w3.org/TR/shacl/) for shapes.
+- **Receipts.** [PROV-O](https://www.w3.org/TR/prov-o/) and [Verifiable Credential Data Integrity](https://www.w3.org/TR/vc-data-integrity/).
+- **Quipu itself.** The preprint, [arXiv 2608.16813](https://arxiv.org/abs/2608.16813).
+
 ## How this file is kept
 
 It is written by hand today. The plan is to generate it from the work items themselves,
