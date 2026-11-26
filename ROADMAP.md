@@ -13,24 +13,31 @@ Quipu holds what is known. Every request takes the same path, whether it is a re
 an alert or a request typed by a person:
 
 <p align="center">
-  <img src="assets/roadmap/stack-and-model.svg" width="900" alt="Animated: one loop of six steps. A request arrives from a person, an event or a schedule. Seeds records a work item. Chaski starts a job on the agent platform, where Shantytown runs the crew and Shuttle signs the steps. Yupana supplies policy, Camayoc memory and commands, Bobbin code context, and Desire Path turns failures into requests. The model, any LLM in its harness, acts only through what it is handed. The result is remembered as facts in Quipu. Quechua supplies vocabulary, Rikuy shows people a live brief, and Tambo installs every piece."/>
+  <img src="assets/roadmap/ask-lifecycle.svg" width="900" alt="Animated: one ask traced through the stack. A request arrives from a person or an event. Seeds tracks it as a work item. The change wakes Chaski, which starts a job, and Shantytown starts an agent on the item. The agent, a model in its harness, sits at the centre. It is guided by Shuttle, which names the next step of the workflow and signs each one. It is informed by Quipu, which hands it a pendant holding only the knowledge this work item needs, and by Bobbin, which adds the code that matters. Each action it attempts is constrained by Yupana, which checks it against policy and allows, warns or refuses. Allowed actions run as Camayoc commands, as a CLI and MCP tools. A refused or failed call goes to Desire Path as a tool request. Each step and result is remembered in Quipu as facts with history. Rikuy shows people the result, and the result prompts the next ask."/>
 </p>
 
-The loop is Ask, work item, recruit, grant, act, remember, and what is remembered feeds
-the next request. The model can be any LLM in any harness that speaks MCP. The grant
-step, and commands declared as data, are planned: see [Next](#next-january-and-february-2027).
+Follow the dot. The agent in the middle is any model in any harness that speaks MCP. It
+does not decide what it knows, what it may do or what comes next: the stack hands it
+each of those for the work item it holds. Policy checks and signed workflows exist
+today. Choosing an agent's knowledge and commands from its work item, and commands
+declared as data, are planned: see [Next](#next-january-and-february-2027).
 
 The stack follows the holon model being worked out in the [W3C Holon Community Group](https://www.w3.org/community/holon/), which Intigraph takes part in. In the group's working terms, applied to this stack:
 
 > A holon is defined by its boundary. Its interior holds knowledge, events with fluents, and constraints, and outsiders see only a projection chosen by agent, context, time slice and credentials. A task pendant is exactly such a projection, and a file written from one is another.
 
 <p align="center">
-  <img src="assets/roadmap/holon-map.svg" width="900" alt="Animated: a holon drawn as a boundary around knowledge, events and fluents, and constraints, inside a larger holon, with a projection reaching an outsider. Each part maps to Quipu. Boundary: a named graph with its own store and writer, in part today. Knowledge: facts with history, today. Events and fluents: append-only observations with one derived current value, planned. Constraints: shapes and policy checked at the write gate, today. Projection: a pendant, a cut by agent, context, time and credentials, in part today. Part and whole: many stores composed into one view and merged back, in part today."/>
+  <img src="assets/roadmap/holons-compose.svg" width="900" alt="Animated: the same ask, seen as holons. Five subgraphs sit inside one larger boundary: Policy kept by Yupana, Code by Bobbin and Yupana, Work by Seeds, Memory by Camayoc and Vocabulary by Quechua. One: each subgraph is a holon with its own store, writer and rules. Two: holons compose, and read together they are one graph. Three: a pendant is a projection that draws from Policy the rules that apply, from Code the files, and from Work the item's history. Four: the agent from the first diagram works inside that cut and nothing wider. Five: its result re-enters through one boundary, the Work graph, where shapes are checked. Six: status inside the Work graph is a fluent, where observations are added and the latest is the current value."/>
 </p>
 
-Composable graphs are how the stack draws a holon's boundary: a graph that can be stored,
-governed, shared and merged on its own, and still read as part of a larger one. Fluents
-are how its state changes over time without two writers colliding.
+This is why the graph is split into subgraphs. Each one is a holon: it has its own store,
+its own writer and its own rules, so a busy graph does not slow or block a quiet one.
+Composed, they still read as one graph. The agent from the first diagram never sees the
+whole: its pendant is a projection across several holons, and its result goes back
+through one boundary, where that graph's shapes are checked. State that changes often,
+such as a work item's status, is a fluent, so two writers add observations instead of
+overwriting each other. Composed reads and shapes exist today. A store per graph,
+fluents and task pendants are planned: see [Now](#now-december-2026).
 
 Three ideas shape the six months:
 

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 626" role="img" aria-label="The same ask, seen as holons. Five subgraphs sit inside one larger boundary: Policy kept by Yupana, Code by Bobbin and Yupana, Work by Seeds, Memory by Camayoc and Vocabulary by Quechua. One: each subgraph is a holon with its own store, writer and rules. Two: holons compose, and read together they are one graph. Three: a pendant is a projection that draws from Policy, Code and Work only what one work item needs. Four: the agent from the first diagram works inside that cut and nothing wider. Five: its result re-enters through one boundary, the Work graph, where shapes are checked. Six: status inside the Work graph is a fluent, where observations are added and the latest is the current value.">
+  <style>
+    .t{font-family:Inter,Segoe UI,Helvetica,Arial,sans-serif}
+    .card{fill:#20203a;stroke:#2e2e4d}
+    .chip{fill:#27274a;stroke:#3a3a63}
+    .wire{stroke:#ff8a70;stroke-width:2;stroke-dasharray:4 7;fill:none;opacity:.55;animation:flow 1.6s linear infinite}
+    .thin{stroke:#ffc24d;stroke-width:1.5;stroke-dasharray:3 6;fill:none;opacity:.55;animation:flow 1.6s linear infinite}
+    .back{stroke:#6f6f9c;stroke-width:1.5;stroke-dasharray:2 8;fill:none;opacity:.8;animation:flow 2.4s linear infinite}
+    .glow{animation:breathe 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .ring{animation:ripple 3.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+    .spin{animation:spin 9s linear infinite}
+    .spinslow{animation:spin 30s linear infinite reverse}
+    @keyframes flow{to{stroke-dashoffset:-22}}
+    @keyframes breathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+    @keyframes ripple{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+    @keyframes spin{to{stroke-dashoffset:-240}}
+    @media (prefers-reduced-motion: reduce){.wire,.thin,.back,.glow,.ring,.spin,.spinslow{animation:none}.dot,.hl{display:none}}
+  </style>
+  <defs>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#FFF1C9"/><stop offset="70%" stop-color="#FFC24D"/><stop offset="100%" stop-color="#FF5A4E"/>
+    </radialGradient>
+    <radialGradient id="bloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF4FA0" stop-opacity=".45"/><stop offset="100%" stop-color="#FF4FA0" stop-opacity="0"/>
+    </radialGradient>
+    <path id="p1" d="M328 244 L596 238"/>
+    <path id="p2" d="M443 311 L601 260"/>
+    <path id="p3" d="M389 436 L614 277"/>
+    <path id="pa" d="M704 235 L794 235"/>
+    <path id="wb" d="M840 281 C840 410, 610 446, 424 474"/>
+  </defs>
+
+  <rect width="960" height="626" rx="20" fill="#12121f"/>
+  <text class="t" x="40" y="52" fill="#ecebf5" font-size="24" font-weight="700" text-anchor="start">The same ask, seen as holons</text>
+  <text class="t" x="40" y="76" fill="#a7a6c2" font-size="14" font-weight="400" text-anchor="start">Each subgraph keeps its own boundary. The agent is handed a cut across them, and writes back through one.</text>
+  <circle class="spinslow" cx="270" cy="370" r="220" fill="#17172b" stroke="#6f6f9c" stroke-width="1.5" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <text class="t" x="270" y="366" fill="#a7a6c2" font-size="12" font-weight="400" text-anchor="middle">read together</text>
+  <text class="t" x="270" y="382" fill="#a7a6c2" font-size="12" font-weight="400" text-anchor="middle">as one graph</text>
+  <use href="#p1" class="thin"/><use href="#p2" class="thin"/><use href="#p3" class="thin"/><use href="#pa" class="wire"/><use href="#wb" class="wire"/>
+  <circle cx="270" cy="245" r="58" fill="#20203a"/>
+  <circle class="spin" cx="270" cy="245" r="58" fill="none" stroke="#ffc24d" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <text class="t" x="270" y="243" fill="#ecebf5" font-size="14" font-weight="700" text-anchor="middle">Policy</text>
+  <text class="t" x="270" y="260" fill="#a7a6c2" font-size="10.5" font-weight="400" text-anchor="middle">Yupana</text>
+  <circle cx="389" cy="331" r="58" fill="#20203a"/>
+  <circle class="spin" cx="389" cy="331" r="58" fill="none" stroke="#ffc24d" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <text class="t" x="389" y="329" fill="#ecebf5" font-size="14" font-weight="700" text-anchor="middle">Code</text>
+  <text class="t" x="389" y="346" fill="#a7a6c2" font-size="10.5" font-weight="400" text-anchor="middle">Bobbin, Yupana</text>
+  <circle cx="343" cy="471" r="58" fill="#20203a"/>
+  <circle class="spin" cx="343" cy="471" r="58" fill="none" stroke="#ffc24d" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <text class="t" x="343" y="469" fill="#ecebf5" font-size="14" font-weight="700" text-anchor="middle">Work</text>
+  <text class="t" x="343" y="486" fill="#a7a6c2" font-size="10.5" font-weight="400" text-anchor="middle">Seeds</text>
+  <circle cx="197" cy="471" r="58" fill="#20203a"/>
+  <circle class="spin" cx="197" cy="471" r="58" fill="none" stroke="#ffc24d" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <text class="t" x="197" y="469" fill="#ecebf5" font-size="14" font-weight="700" text-anchor="middle">Memory</text>
+  <text class="t" x="197" y="486" fill="#a7a6c2" font-size="10.5" font-weight="400" text-anchor="middle">Camayoc</text>
+  <circle cx="151" cy="331" r="58" fill="#20203a"/>
+  <circle class="spin" cx="151" cy="331" r="58" fill="none" stroke="#ffc24d" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <text class="t" x="151" y="329" fill="#ecebf5" font-size="14" font-weight="700" text-anchor="middle">Vocabulary</text>
+  <text class="t" x="151" y="346" fill="#a7a6c2" font-size="10.5" font-weight="400" text-anchor="middle">Quechua</text>
+  <path d="M319 505 L367 505" stroke="#3a3a63" stroke-width="1.5"/>
+  <circle cx="325" cy="499" r="2.5" fill="#ffc24d"><animate attributeName="opacity" values=".12;.12;1;1;.12" keyTimes="0;0.12;0.16;0.94;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle cx="337" cy="496" r="2.5" fill="#ffc24d"><animate attributeName="opacity" values=".12;.12;1;1;.12" keyTimes="0;0.29;0.33;0.94;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle cx="349" cy="499" r="2.5" fill="#ffc24d"><animate attributeName="opacity" values=".12;.12;1;1;.12" keyTimes="0;0.46;0.5;0.94;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle cx="361" cy="496" r="3.5" fill="#ff4fa0"><animate attributeName="opacity" values=".12;.12;1;1;.12" keyTimes="0;0.63;0.67;0.94;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle class="glow" cx="650" cy="235" r="68" fill="url(#bloom)" opacity=".6"/>
+  <circle cx="650" cy="235" r="54" fill="#20203a"/>
+  <circle class="spin" cx="650" cy="235" r="54" fill="none" stroke="#ff4fa0" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <g stroke="#ffc24d" stroke-width="1.5" fill="#20203a"><path d="M628 222 L650 212 L672 228 M650 212 L652 252 L630 250" fill="none"/><circle cx="628" cy="222" r="4.5"/><circle cx="650" cy="212" r="4.5" fill="#ffc24d"/><circle cx="672" cy="228" r="4.5"/><circle cx="652" cy="252" r="4.5"/><circle cx="630" cy="250" r="4.5"/></g>
+  <text class="t" x="650" y="308" fill="#ecebf5" font-size="13" font-weight="700" text-anchor="middle">a pendant</text>
+  <text class="t" x="650" y="324" fill="#a7a6c2" font-size="11" font-weight="400" text-anchor="middle">the cut for one work item</text>
+  <circle cx="840" cy="235" r="46" fill="#27274a" stroke="#ffc24d" stroke-width="2"/>
+  <text class="t" x="840" y="232" fill="#ecebf5" font-size="15" font-weight="700" text-anchor="middle">Agent</text>
+  <text class="t" x="840" y="249" fill="#a7a6c2" font-size="10.5" font-weight="400" text-anchor="middle">from above</text>
+  <text class="t" x="462" y="232" fill="#a7a6c2" font-size="10.5" font-weight="400" text-anchor="middle">the rules that apply</text>
+  <text class="t" x="452" y="324" fill="#a7a6c2" font-size="10.5" font-weight="400" text-anchor="start">its files</text>
+  <text class="t" x="446" y="428" fill="#a7a6c2" font-size="10.5" font-weight="400" text-anchor="start">the item's history</text>
+  <text class="t" x="690" y="400" fill="#a7a6c2" font-size="10.5" font-weight="400" text-anchor="start">the result</text>
+  <path d="M412 462 L424 474 L412 486 L400 474 Z" fill="#12121f" stroke="#ff4fa0" stroke-width="2"/>
+  <circle cx="229" cy="204" r="10" fill="#ffc24d"/><text class="t" x="229" y="208" fill="#12121f" font-size="11.5" font-weight="700" text-anchor="middle">1</text>
+  <circle cx="536" cy="502" r="9" fill="#ffc24d"/><text class="t" x="536" y="506" fill="#12121f" font-size="11" font-weight="700" text-anchor="middle">1</text><text class="t" x="554" y="506" fill="#ecebf5" font-size="12.5" font-weight="400" text-anchor="start">A subgraph is a holon: its own store, writer and rules.</text>
+  <circle cx="114" cy="526" r="10" fill="#ffc24d"/><text class="t" x="114" y="530" fill="#12121f" font-size="11.5" font-weight="700" text-anchor="middle">2</text>
+  <circle cx="536" cy="522" r="9" fill="#ffc24d"/><text class="t" x="536" y="526" fill="#12121f" font-size="11" font-weight="700" text-anchor="middle">2</text><text class="t" x="554" y="526" fill="#ecebf5" font-size="12.5" font-weight="400" text-anchor="start">Holons compose. Read together, they are one graph.</text>
+  <circle cx="612" cy="197" r="10" fill="#ffc24d"/><text class="t" x="612" y="201" fill="#12121f" font-size="11.5" font-weight="700" text-anchor="middle">3</text>
+  <circle cx="536" cy="542" r="9" fill="#ffc24d"/><text class="t" x="536" y="546" fill="#12121f" font-size="11" font-weight="700" text-anchor="middle">3</text><text class="t" x="554" y="546" fill="#ecebf5" font-size="12.5" font-weight="400" text-anchor="start">A pendant is a projection: only what one work item needs.</text>
+  <circle cx="873" cy="202" r="10" fill="#ffc24d"/><text class="t" x="873" y="206" fill="#12121f" font-size="11.5" font-weight="700" text-anchor="middle">4</text>
+  <circle cx="536" cy="562" r="9" fill="#ffc24d"/><text class="t" x="536" y="566" fill="#12121f" font-size="11" font-weight="700" text-anchor="middle">4</text><text class="t" x="554" y="566" fill="#ecebf5" font-size="12.5" font-weight="400" text-anchor="start">The agent works inside that cut, and nothing wider.</text>
+  <circle cx="446" cy="500" r="10" fill="#ffc24d"/><text class="t" x="446" y="504" fill="#12121f" font-size="11.5" font-weight="700" text-anchor="middle">5</text>
+  <circle cx="536" cy="582" r="9" fill="#ffc24d"/><text class="t" x="536" y="586" fill="#12121f" font-size="11" font-weight="700" text-anchor="middle">5</text><text class="t" x="554" y="586" fill="#ecebf5" font-size="12.5" font-weight="400" text-anchor="start">A result re-enters through one boundary, shapes checked.</text>
+  <circle cx="300" cy="520" r="10" fill="#ffc24d"/><text class="t" x="300" y="524" fill="#12121f" font-size="11.5" font-weight="700" text-anchor="middle">6</text>
+  <circle cx="536" cy="602" r="9" fill="#ffc24d"/><text class="t" x="536" y="606" fill="#12121f" font-size="11" font-weight="700" text-anchor="middle">6</text><text class="t" x="554" y="606" fill="#ecebf5" font-size="12.5" font-weight="400" text-anchor="start">Status is a fluent: observations added, the latest is current.</text>
+  <g class="dot">
+    <circle r="3.5" fill="#ffc24d"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-0s"><mpath href="#p1"/></animateMotion></circle>
+    <circle r="3.5" fill="#ffc24d"><animateMotion dur="2.0s" repeatCount="indefinite" begin="-0.7s"><mpath href="#p2"/></animateMotion></circle>
+    <circle r="3.5" fill="#ffc24d"><animateMotion dur="2.8s" repeatCount="indefinite" begin="-1.3s"><mpath href="#p3"/></animateMotion></circle>
+    <circle r="4" fill="#ffc24d"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.2s"><mpath href="#pa"/></animateMotion></circle>
+    <circle r="4" fill="#ff4fa0"><animateMotion dur="4.2s" repeatCount="indefinite" begin="-0.5s"><mpath href="#wb"/></animateMotion></circle>
+    </g>
+</svg>
