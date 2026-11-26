@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 616" role="img" aria-label="How the Quipu stack works with a model. One loop of six steps: a request arrives from a person, an event or a schedule; Seeds records it as a work item; Chaski starts a job on the agent platform, where Shantytown runs the crew and Shuttle signs the steps; Yupana supplies policy and code impact, Camayoc memory and commands, Bobbin code context and Desire Path turns failures into requests; the model, any LLM in a harness such as Claude Code or Codex, acts only through what it is handed; results are remembered as facts in Quipu, the governed record. Quechua supplies shared vocabulary, Rikuy shows people a live brief, and Tambo installs every piece.">
+  <style>
+    .t{font-family:Inter,Segoe UI,Helvetica,Arial,sans-serif}
+    .card{fill:#20203a;stroke:#2e2e4d}
+    .chip{fill:#27274a;stroke:#3a3a63}
+    .wire{stroke:#ff8a70;stroke-width:2;stroke-dasharray:4 7;fill:none;opacity:.6;animation:flow 1.6s linear infinite}
+    .glow{animation:breathe 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .ring{animation:ripple 3.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+    .step{opacity:0;animation:step 12s linear infinite}
+    .spin{animation:spin 9s linear infinite}
+    .spinslow{animation:spin 26s linear infinite reverse}
+    .obs{opacity:.15;animation:obs 6s linear infinite}
+    .beam{animation:beam 3s ease-in-out infinite}
+    @keyframes flow{to{stroke-dashoffset:-22}}
+    @keyframes breathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+    @keyframes ripple{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+    @keyframes step{0%,15%{opacity:1}17.5%,100%{opacity:0}}
+    @keyframes spin{to{stroke-dashoffset:-240}}
+    @keyframes obs{0%,8%{opacity:.15}12%,100%{opacity:1}}
+    @keyframes beam{0%,100%{opacity:.25}50%{opacity:.7}}
+    @media (prefers-reduced-motion: reduce){.wire,.glow,.ring,.spin,.spinslow,.beam{animation:none}.step{animation:none}.obs{animation:none;opacity:1}.dot{display:none}}
+  </style>
+  <defs>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#FFF1C9"/><stop offset="70%" stop-color="#FFC24D"/><stop offset="100%" stop-color="#FF5A4E"/>
+    </radialGradient>
+    <radialGradient id="bloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF4FA0" stop-opacity=".45"/><stop offset="100%" stop-color="#FF4FA0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beamg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFC24D" stop-opacity=".55"/><stop offset="100%" stop-color="#FF4FA0" stop-opacity=".1"/>
+    </linearGradient>
+    <path id="wa" d="M170 164 L200 164"/>
+    <path id="wb" d="M440 164 L520 164"/>
+    <path id="wc1" d="M617.5 224 L617.5 258"/>
+    <path id="wc2" d="M822.5 224 L822.5 258"/>
+    <path id="wd" d="M720 380 L506 452"/>
+    <path id="we" d="M420 224 L420 404 L458 448"/>
+    <path id="wf" d="M350 462 L448 462"/>
+    <path id="wg" d="M512 462 L610 462"/>
+  </defs>
+
+  <rect width="960" height="616" rx="20" fill="#12121f"/>
+  <text class="t" x="40" y="52" fill="#ecebf5" font-size="24" font-weight="700" text-anchor="start">How the stack works with a model</text>
+  <text class="t" x="40" y="78" fill="#a7a6c2" font-size="14" font-weight="400" text-anchor="start">A request becomes a work item, a job starts, the model acts through governed tools, and the result is remembered.</text>
+  <g><use href="#wa" class="wire"/><use href="#wb" class="wire"/><use href="#wc1" class="wire"/><use href="#wc2" class="wire"/><use href="#wd" class="wire"/><use href="#we" class="wire"/><use href="#wf" class="wire"/><use href="#wg" class="wire"/></g>
+  <rect class="card" x="40" y="104" width="130" height="120" rx="12"/>
+  <text class="t" x="56" y="138" fill="#ecebf5" font-size="16" font-weight="700" text-anchor="start">Ask</text>
+  <text class="t" x="56" y="162" fill="#a7a6c2" font-size="12.5" font-weight="400" text-anchor="start">a person,</text>
+  <text class="t" x="56" y="180" fill="#a7a6c2" font-size="12.5" font-weight="400" text-anchor="start">an event or</text>
+  <text class="t" x="56" y="198" fill="#a7a6c2" font-size="12.5" font-weight="400" text-anchor="start">a schedule</text>
+  <rect class="card" x="200" y="104" width="240" height="120" rx="12"/>
+  <text class="t" x="212" y="123" fill="#a7a6c2" font-size="10.5" font-weight="600" text-anchor="start" letter-spacing="1.2">AGENT PLATFORM</text>
+  <rect class="chip" x="212" y="132" width="104" height="40" rx="8"/>
+  <text class="t" x="222" y="149" fill="#ecebf5" font-size="13" font-weight="700" text-anchor="start">Seeds</text>
+  <text class="t" x="222" y="164" fill="#a7a6c2" font-size="10.5" font-weight="400" text-anchor="start">work items</text>
+  <rect class="chip" x="324" y="132" width="104" height="40" rx="8"/>
+  <text class="t" x="334" y="149" fill="#ecebf5" font-size="13" font-weight="700" text-anchor="start">Chaski</text>
+  <text class="t" x="334" y="164" fill="#a7a6c2" font-size="10.5" font-weight="400" text-anchor="start">reacts, recruits</text>
+  <rect class="chip" x="212" y="178" width="104" height="40" rx="8"/>
+  <text class="t" x="222" y="195" fill="#ecebf5" font-size="13" font-weight="700" text-anchor="start">Shantytown</text>
+  <text class="t" x="222" y="210" fill="#a7a6c2" font-size="10.5" font-weight="400" text-anchor="start">runs the crew</text>
+  <rect class="chip" x="324" y="178" width="104" height="40" rx="8"/>
+  <text class="t" x="334" y="195" fill="#ecebf5" font-size="13" font-weight="700" text-anchor="start">Shuttle</text>
+  <text class="t" x="334" y="210" fill="#a7a6c2" font-size="10.5" font-weight="400" text-anchor="start">signed steps</text>
+  <text class="t" x="480" y="154" fill="#a7a6c2" font-size="10.5" font-weight="400" text-anchor="middle">job</text>
+  <rect class="card" x="520" y="104" width="400" height="120" rx="12"/>
+  <text class="t" x="540" y="138" fill="#ecebf5" font-size="16" font-weight="700" text-anchor="start">The model, in its harness</text>
+  <text class="t" x="540" y="164" fill="#a7a6c2" font-size="12.5" font-weight="400" text-anchor="start">Any LLM, through Claude Code, Codex or</text>
+  <text class="t" x="540" y="182" fill="#a7a6c2" font-size="12.5" font-weight="400" text-anchor="start">another MCP client. It sees only what it is handed.</text>
+  <circle class="ring" cx="890" cy="132" r="9" fill="none" stroke="#ff4fa0" stroke-width="1.5"/><circle class="glow" cx="890" cy="132" r="7" fill="url(#core)"/>
+  <rect class="chip" x="520" y="258" width="195" height="56" rx="10"/>
+  <text class="t" x="534" y="282" fill="#ecebf5" font-size="14" font-weight="700" text-anchor="start">Yupana</text>
+  <text class="t" x="534" y="300" fill="#a7a6c2" font-size="12" font-weight="400" text-anchor="start">policy and code impact</text>
+  <rect class="chip" x="725" y="258" width="195" height="56" rx="10"/>
+  <text class="t" x="739" y="282" fill="#ecebf5" font-size="14" font-weight="700" text-anchor="start">Camayoc</text>
+  <text class="t" x="739" y="300" fill="#a7a6c2" font-size="12" font-weight="400" text-anchor="start">memory and commands</text>
+  <rect class="chip" x="520" y="324" width="195" height="56" rx="10"/>
+  <text class="t" x="534" y="348" fill="#ecebf5" font-size="14" font-weight="700" text-anchor="start">Bobbin</text>
+  <text class="t" x="534" y="366" fill="#a7a6c2" font-size="12" font-weight="400" text-anchor="start">code context by meaning</text>
+  <rect class="chip" x="725" y="324" width="195" height="56" rx="10"/>
+  <text class="t" x="739" y="348" fill="#ecebf5" font-size="14" font-weight="700" text-anchor="start">Desire Path</text>
+  <text class="t" x="739" y="366" fill="#a7a6c2" font-size="12" font-weight="400" text-anchor="start">failures become requests</text>
+  <text class="t" x="40" y="250" fill="#a7a6c2" font-size="10.5" font-weight="600" text-anchor="start" letter-spacing="1.2">ONE LOOP</text>
+  <rect class="step" style="animation-delay:0s" x="40" y="259" width="360" height="24" rx="6" fill="#ffc24d" fill-opacity=".16" stroke="#ffc24d" stroke-opacity=".5"/>
+  <text class="t" x="52" y="276" fill="#ffc24d" font-size="12.5" font-weight="700" text-anchor="start">1</text>
+  <text class="t" x="72" y="276" fill="#ecebf5" font-size="12.5" font-weight="700" text-anchor="start">Ask</text>
+  <text class="t" x="152" y="276" fill="#a7a6c2" font-size="12.5" font-weight="400" text-anchor="start">a person, an event, a schedule</text>
+  <rect class="step" style="animation-delay:2s" x="40" y="284" width="360" height="24" rx="6" fill="#ffc24d" fill-opacity=".16" stroke="#ffc24d" stroke-opacity=".5"/>
+  <text class="t" x="52" y="301" fill="#ffc24d" font-size="12.5" font-weight="700" text-anchor="start">2</text>
+  <text class="t" x="72" y="301" fill="#ecebf5" font-size="12.5" font-weight="700" text-anchor="start">Work item</text>
+  <text class="t" x="152" y="301" fill="#a7a6c2" font-size="12.5" font-weight="400" text-anchor="start">Seeds records it</text>
+  <rect class="step" style="animation-delay:4s" x="40" y="309" width="360" height="24" rx="6" fill="#ffc24d" fill-opacity=".16" stroke="#ffc24d" stroke-opacity=".5"/>
+  <text class="t" x="52" y="326" fill="#ffc24d" font-size="12.5" font-weight="700" text-anchor="start">3</text>
+  <text class="t" x="72" y="326" fill="#ecebf5" font-size="12.5" font-weight="700" text-anchor="start">Recruit</text>
+  <text class="t" x="152" y="326" fill="#a7a6c2" font-size="12.5" font-weight="400" text-anchor="start">Chaski starts a job</text>
+  <rect class="step" style="animation-delay:6s" x="40" y="334" width="360" height="24" rx="6" fill="#ffc24d" fill-opacity=".16" stroke="#ffc24d" stroke-opacity=".5"/>
+  <text class="t" x="52" y="351" fill="#ffc24d" font-size="12.5" font-weight="700" text-anchor="start">4</text>
+  <text class="t" x="72" y="351" fill="#ecebf5" font-size="12.5" font-weight="700" text-anchor="start">Grant</text>
+  <text class="t" x="152" y="351" fill="#a7a6c2" font-size="12.5" font-weight="400" text-anchor="start">policy, knowledge, commands</text>
+  <rect class="step" style="animation-delay:8s" x="40" y="359" width="360" height="24" rx="6" fill="#ffc24d" fill-opacity=".16" stroke="#ffc24d" stroke-opacity=".5"/>
+  <text class="t" x="52" y="376" fill="#ffc24d" font-size="12.5" font-weight="700" text-anchor="start">5</text>
+  <text class="t" x="72" y="376" fill="#ecebf5" font-size="12.5" font-weight="700" text-anchor="start">Act</text>
+  <text class="t" x="152" y="376" fill="#a7a6c2" font-size="12.5" font-weight="400" text-anchor="start">the model calls governed tools</text>
+  <rect class="step" style="animation-delay:10s" x="40" y="384" width="360" height="24" rx="6" fill="#ffc24d" fill-opacity=".16" stroke="#ffc24d" stroke-opacity=".5"/>
+  <text class="t" x="52" y="401" fill="#ffc24d" font-size="12.5" font-weight="700" text-anchor="start">6</text>
+  <text class="t" x="72" y="401" fill="#ecebf5" font-size="12.5" font-weight="700" text-anchor="start">Remember</text>
+  <text class="t" x="152" y="401" fill="#a7a6c2" font-size="12.5" font-weight="400" text-anchor="start">results become facts</text>
+  <rect class="chip" x="150" y="434" width="200" height="56" rx="10"/>
+  <text class="t" x="164" y="458" fill="#ecebf5" font-size="14" font-weight="700" text-anchor="start">Quechua</text>
+  <text class="t" x="164" y="476" fill="#a7a6c2" font-size="12" font-weight="400" text-anchor="start">shared vocabulary and shapes</text>
+  <rect class="chip" x="610" y="434" width="200" height="56" rx="10"/>
+  <text class="t" x="624" y="458" fill="#ecebf5" font-size="14" font-weight="700" text-anchor="start">Rikuy</text>
+  <text class="t" x="624" y="476" fill="#a7a6c2" font-size="12" font-weight="400" text-anchor="start">the live brief for people</text>
+  <circle class="glow" cx="480" cy="462" r="46" fill="url(#bloom)"/><circle class="ring" cx="480" cy="462" r="26" fill="none" stroke="#ff4fa0" stroke-width="1.5"/><circle cx="480" cy="462" r="26" fill="url(#core)"/>
+  <text class="t" x="480" y="520" fill="#ecebf5" font-size="16" font-weight="700" text-anchor="middle">Quipu</text>
+  <text class="t" x="480" y="540" fill="#a7a6c2" font-size="12.5" font-weight="400" text-anchor="middle">the governed record: facts with history, shapes, provenance and a change stream</text>
+  <rect class="card" x="40" y="562" width="880" height="34" rx="10"/>
+  <text class="t" x="480" y="584" fill="#a7a6c2" font-size="12.5" font-weight="400" text-anchor="middle">Tambo installs, configures and verifies every piece.</text>
+  <g class="step" style="animation-delay:0s" fill="none" stroke="#ffc24d" stroke-width="2.5"><rect x="40" y="104" width="130" height="120" rx="12"/></g>
+  <g class="step" style="animation-delay:2s" fill="none" stroke="#ffc24d" stroke-width="2.5"><rect x="212" y="132" width="104" height="40" rx="8"/></g>
+  <g class="step" style="animation-delay:4s" fill="none" stroke="#ffc24d" stroke-width="2.5"><rect x="324" y="132" width="104" height="40" rx="8"/></g>
+  <g class="step" style="animation-delay:6s" fill="none" stroke="#ffc24d" stroke-width="2.5"><rect x="520" y="258" width="195" height="56" rx="10"/></g>
+  <g class="step" style="animation-delay:8s" fill="none" stroke="#ffc24d" stroke-width="2.5"><rect x="520" y="104" width="400" height="120" rx="12"/></g>
+  <g class="step" style="animation-delay:10s" fill="none" stroke="#ffc24d" stroke-width="2.5"><circle cx="480" cy="462" r="34"/></g>
+  <g class="dot">
+    <circle r="4" fill="#ffc24d"><animateMotion dur="1.4s" repeatCount="indefinite" begin="-0.0s"><mpath href="#wa"/></animateMotion></circle>
+    <circle r="4" fill="#ffc24d"><animateMotion dur="1.8s" repeatCount="indefinite" begin="-0.3s"><mpath href="#wb"/></animateMotion></circle>
+    <circle r="4" fill="#ffc24d"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.2s"><mpath href="#wc1"/></animateMotion></circle>
+    <circle r="3.5" fill="#ff4fa0"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-1.0s" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#wc1"/></animateMotion></circle>
+    <circle r="4" fill="#ffc24d"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.7s"><mpath href="#wc2"/></animateMotion></circle>
+    <circle r="3.5" fill="#ff4fa0"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-1.5s" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#wc2"/></animateMotion></circle>
+    <circle r="4" fill="#ffc24d"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.4s"><mpath href="#wd"/></animateMotion></circle>
+    <circle r="3.5" fill="#ff4fa0"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-1.7000000000000002s" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#wd"/></animateMotion></circle>
+    <circle r="4" fill="#ffc24d"><animateMotion dur="3.0s" repeatCount="indefinite" begin="-0.9s"><mpath href="#we"/></animateMotion></circle>
+    <circle r="3.5" fill="#ff4fa0"><animateMotion dur="3.0s" repeatCount="indefinite" begin="-2.4s" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#we"/></animateMotion></circle>
+    <circle r="4" fill="#ffc24d"><animateMotion dur="2.2s" repeatCount="indefinite" begin="-0.1s"><mpath href="#wf"/></animateMotion></circle>
+    <circle r="3.5" fill="#ff4fa0"><animateMotion dur="2.2s" repeatCount="indefinite" begin="-1.2000000000000002s" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#wf"/></animateMotion></circle>
+    <circle r="4" fill="#ffc24d"><animateMotion dur="2.2s" repeatCount="indefinite" begin="-0.5s"><mpath href="#wg"/></animateMotion></circle>
+    </g>
+</svg>

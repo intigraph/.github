@@ -1,6 +1,6 @@
 # Quipu stack roadmap
 
-Last updated 2026-11-25. This is where the work is pointed for the next six months.
+Last updated 2026-11-26. This is where the work is pointed for the next six months.
 It is a statement of direction. Dates are targets and will move.
 
 Questions and ideas are welcome in [Discussions](https://github.com/intigraph/community/discussions).
@@ -12,19 +12,25 @@ The stack exists so that a crew of agents can do real work against a governed re
 Quipu holds what is known. Every request takes the same path, whether it is a release,
 an alert or a request typed by a person:
 
-```mermaid
-flowchart LR
-    A["Ask<br/>person, event<br/>or schedule"] --> B["Work item<br/>Seeds"]
-    B --> C["Recruit<br/>Chaski starts<br/>a job"]
-    C --> D["Grant<br/>Yupana: policy,<br/>pendant, commands"]
-    D --> E["Act<br/>Camayoc interface<br/>commands"]
-    E --> F["Remember<br/>result facts<br/>in Quipu"]
-    F -. "feeds the next request" .-> A
-```
+<p align="center">
+  <img src="assets/roadmap/stack-and-model.svg" width="900" alt="Animated: one loop of six steps. A request arrives from a person, an event or a schedule. Seeds records a work item. Chaski starts a job on the agent platform, where Shantytown runs the crew and Shuttle signs the steps. Yupana supplies policy, Camayoc memory and commands, Bobbin code context, and Desire Path turns failures into requests. The model, any LLM in its harness, acts only through what it is handed. The result is remembered as facts in Quipu. Quechua supplies vocabulary, Rikuy shows people a live brief, and Tambo installs every piece."/>
+</p>
+
+The loop is Ask, work item, recruit, grant, act, remember, and what is remembered feeds
+the next request. The model can be any LLM in any harness that speaks MCP. The grant
+step, and commands declared as data, are planned: see [Next](#next-january-and-february-2027).
 
 The stack follows the holon model being worked out in the [W3C Holon Community Group](https://www.w3.org/community/holon/), which Intigraph takes part in. In the group's working terms, applied to this stack:
 
 > A holon is defined by its boundary. Its interior holds knowledge, events with fluents, and constraints, and outsiders see only a projection chosen by agent, context, time slice and credentials. A task pendant is exactly such a projection, and a file written from one is another.
+
+<p align="center">
+  <img src="assets/roadmap/holon-map.svg" width="900" alt="Animated: a holon drawn as a boundary around knowledge, events and fluents, and constraints, inside a larger holon, with a projection reaching an outsider. Each part maps to Quipu. Boundary: a named graph with its own store and writer, in part today. Knowledge: facts with history, today. Events and fluents: append-only observations with one derived current value, planned. Constraints: shapes and policy checked at the write gate, today. Projection: a pendant, a cut by agent, context, time and credentials, in part today. Part and whole: many stores composed into one view and merged back, in part today."/>
+</p>
+
+Composable graphs are how the stack draws a holon's boundary: a graph that can be stored,
+governed, shared and merged on its own, and still read as part of a larger one. Fluents
+are how its state changes over time without two writers colliding.
 
 Three ideas shape the six months:
 

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 616" role="img" aria-label="A holon and what it maps to in Quipu. A holon is a whole with a boundary that is also a part of a larger holon. Its boundary maps to a named graph with its own store and writer (in part today). Its knowledge maps to facts with history (today). Its events and fluents map to append-only observations with one derived current value (planned). Its constraints map to shapes and policy checked at the write gate (today). The projection an outsider sees maps to a pendant, a cut chosen by agent, context, time and credentials (in part today). Part and whole maps to many stores composed into one view and merged back (in part today).">
+  <style>
+    .t{font-family:Inter,Segoe UI,Helvetica,Arial,sans-serif}
+    .card{fill:#20203a;stroke:#2e2e4d}
+    .chip{fill:#27274a;stroke:#3a3a63}
+    .wire{stroke:#ff8a70;stroke-width:2;stroke-dasharray:4 7;fill:none;opacity:.6;animation:flow 1.6s linear infinite}
+    .glow{animation:breathe 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .ring{animation:ripple 3.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+    .step{opacity:0;animation:step 12s linear infinite}
+    .spin{animation:spin 9s linear infinite}
+    .spinslow{animation:spin 26s linear infinite reverse}
+    .obs{opacity:.15;animation:obs 6s linear infinite}
+    .beam{animation:beam 3s ease-in-out infinite}
+    @keyframes flow{to{stroke-dashoffset:-22}}
+    @keyframes breathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+    @keyframes ripple{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+    @keyframes step{0%,15%{opacity:1}17.5%,100%{opacity:0}}
+    @keyframes spin{to{stroke-dashoffset:-240}}
+    @keyframes obs{0%,8%{opacity:.15}12%,100%{opacity:1}}
+    @keyframes beam{0%,100%{opacity:.25}50%{opacity:.7}}
+    @media (prefers-reduced-motion: reduce){.wire,.glow,.ring,.spin,.spinslow,.beam{animation:none}.step{animation:none}.obs{animation:none;opacity:1}.dot{display:none}}
+  </style>
+  <defs>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#FFF1C9"/><stop offset="70%" stop-color="#FFC24D"/><stop offset="100%" stop-color="#FF5A4E"/>
+    </radialGradient>
+    <radialGradient id="bloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF4FA0" stop-opacity=".45"/><stop offset="100%" stop-color="#FF4FA0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beamg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFC24D" stop-opacity=".55"/><stop offset="100%" stop-color="#FF4FA0" stop-opacity=".1"/>
+    </linearGradient>
+    <path id="h0" d="M292 253 L520 144"/>
+    <path id="h1" d="M262 294 L520 218"/>
+    <path id="h2" d="M306 341 L520 292"/>
+    <path id="h3" d="M268 388 L520 366"/>
+    <path id="h4" d="M474 440 L520 440"/>
+    <path id="h5" d="M366 508 L520 514"/>
+  </defs>
+
+  <rect width="960" height="616" rx="20" fill="#12121f"/>
+  <text class="t" x="40" y="52" fill="#ecebf5" font-size="24" font-weight="700" text-anchor="start">A holon, and what it maps to in Quipu</text>
+  <text class="t" x="40" y="78" fill="#a7a6c2" font-size="14" font-weight="400" text-anchor="start">A whole with a boundary that is also a part of something larger. Terms as the W3C Holon Community Group is working them out.</text>
+  <g><use href="#h0" class="wire"/><use href="#h1" class="wire"/><use href="#h2" class="wire"/><use href="#h3" class="wire"/><use href="#h4" class="wire"/><use href="#h5" class="wire"/></g>
+  <circle class="spinslow" cx="240" cy="360" r="195" fill="#17172b" stroke="#6f6f9c" stroke-width="1.5" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <text class="t" x="240" y="186" fill="#a7a6c2" font-size="11.5" font-weight="400" text-anchor="middle">a larger holon</text>
+  <circle class="spin" cx="318" cy="482" r="36" fill="#20203a" stroke="#ff8a70" stroke-width="1.5" stroke-dasharray="6 6" opacity=".8"/>
+  <circle class="spin" cx="140" cy="492" r="26" fill="#20203a" stroke="#ff8a70" stroke-width="1.5" stroke-dasharray="6 6" opacity=".8"/>
+  <text class="t" x="318" y="486" fill="#a7a6c2" font-size="11" font-weight="400" text-anchor="middle">a part</text>
+  <circle class="glow" cx="215" cy="345" r="132" fill="url(#bloom)" opacity=".5"/>
+  <circle cx="215" cy="345" r="120" fill="#20203a"/>
+  <circle class="spin" cx="215" cy="345" r="120" fill="none" stroke="#ffc24d" stroke-width="2.5" stroke-dasharray="14 10" stroke-linecap="round"/>
+  <text class="t" x="215" y="250" fill="#ffc24d" font-size="11.5" font-weight="600" text-anchor="middle">boundary</text>
+  <g stroke="#ffc24d" stroke-width="1.5" fill="#20203a"><path d="M140 292 L160 304 L172 286" fill="none"/><circle cx="140" cy="292" r="4"/><circle cx="160" cy="304" r="4"/><circle class="glow" cx="172" cy="286" r="4" fill="#ffc24d"/></g>
+  <text class="t" x="186" y="299" fill="#ecebf5" font-size="13.5" font-weight="600" text-anchor="start">knowledge</text>
+  <path d="M134 357 L180 357" stroke="#3a3a63" stroke-width="1.5"/>
+  <circle class="obsdot" cx="138" cy="351" r="3" fill="#ffc24d" opacity="1"><animate attributeName="opacity" values=".12;.12;1;1;.12" keyTimes="0;0.12;0.16;0.94;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle class="obsdot" cx="150" cy="343" r="3" fill="#ffc24d" opacity="1"><animate attributeName="opacity" values=".12;.12;1;1;.12" keyTimes="0;0.29;0.33;0.94;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle class="obsdot" cx="162" cy="348" r="3" fill="#ffc24d" opacity="1"><animate attributeName="opacity" values=".12;.12;1;1;.12" keyTimes="0;0.46;0.5;0.94;1" dur="6s" repeatCount="indefinite"/></circle>
+  <circle class="obsdot" cx="174" cy="337" r="4" fill="#ff4fa0" opacity="1"><animate attributeName="opacity" values=".12;.12;1;1;.12" keyTimes="0;0.63;0.67;0.94;1" dur="6s" repeatCount="indefinite"/></circle>
+  <text class="t" x="186" y="349" fill="#ecebf5" font-size="13.5" font-weight="600" text-anchor="start">events and fluents</text>
+  <rect x="138" y="380" width="26" height="22" rx="5" fill="none" stroke="#ffc24d" stroke-width="1.5"/><path d="M144 391 L149 396 L158 385" fill="none" stroke="#ff4fa0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="t" x="186" y="396" fill="#ecebf5" font-size="13.5" font-weight="600" text-anchor="start">constraints</text>
+  <path class="beam" d="M318 404 L448 428 L448 452 Z" fill="url(#beamg)"/>
+  <rect x="448" y="428" width="26" height="24" rx="5" fill="#27274a" stroke="#ff4fa0" stroke-width="1.5"/><circle cx="455" cy="436" r="2" fill="#ffc24d"/><circle cx="467" cy="436" r="2" fill="#ffc24d"/><circle cx="461" cy="445" r="2" fill="#ffc24d"/>
+  <text class="t" x="452" y="472" fill="#a7a6c2" font-size="11" font-weight="400" text-anchor="middle">what an outsider sees</text>
+  <rect class="card" x="520" y="112" width="400" height="64" rx="12"/>
+  <text class="t" x="536" y="138" fill="#ffc24d" font-size="14" font-weight="700" text-anchor="start">Boundary</text>
+  <text class="t" x="536" y="159" fill="#ecebf5" font-size="12.5" font-weight="400" text-anchor="start">A named graph with its own store and writer</text>
+  <rect x="856" y="123" width="52" height="20" rx="10" fill="#a7a6c2" fill-opacity=".14" stroke="#a7a6c2" stroke-opacity=".7"/>
+  <text class="t" x="882.0" y="137" fill="#a7a6c2" font-size="10.5" font-weight="600" text-anchor="middle">in part</text>
+  <rect class="card" x="520" y="186" width="400" height="64" rx="12"/>
+  <text class="t" x="536" y="212" fill="#ffc24d" font-size="14" font-weight="700" text-anchor="start">Knowledge</text>
+  <text class="t" x="536" y="233" fill="#ecebf5" font-size="12.5" font-weight="400" text-anchor="start">Facts with history: what was true, and when it was recorded</text>
+  <rect x="864" y="197" width="44" height="20" rx="10" fill="#ffc24d" fill-opacity=".14" stroke="#ffc24d" stroke-opacity=".7"/>
+  <text class="t" x="886.0" y="211" fill="#ffc24d" font-size="10.5" font-weight="600" text-anchor="middle">today</text>
+  <rect class="card" x="520" y="260" width="400" height="64" rx="12"/>
+  <text class="t" x="536" y="286" fill="#ffc24d" font-size="14" font-weight="700" text-anchor="start">Events and fluents</text>
+  <text class="t" x="536" y="307" fill="#ecebf5" font-size="12.5" font-weight="400" text-anchor="start">Append-only observations with one derived current value</text>
+  <rect x="850" y="271" width="58" height="20" rx="10" fill="#ff4fa0" fill-opacity=".14" stroke="#ff4fa0" stroke-opacity=".7"/>
+  <text class="t" x="879.0" y="285" fill="#ff4fa0" font-size="10.5" font-weight="600" text-anchor="middle">planned</text>
+  <rect class="card" x="520" y="334" width="400" height="64" rx="12"/>
+  <text class="t" x="536" y="360" fill="#ffc24d" font-size="14" font-weight="700" text-anchor="start">Constraints</text>
+  <text class="t" x="536" y="381" fill="#ecebf5" font-size="12.5" font-weight="400" text-anchor="start">Shapes and policy, checked at the write gate</text>
+  <rect x="864" y="345" width="44" height="20" rx="10" fill="#ffc24d" fill-opacity=".14" stroke="#ffc24d" stroke-opacity=".7"/>
+  <text class="t" x="886.0" y="359" fill="#ffc24d" font-size="10.5" font-weight="600" text-anchor="middle">today</text>
+  <rect class="card" x="520" y="408" width="400" height="64" rx="12"/>
+  <text class="t" x="536" y="434" fill="#ffc24d" font-size="14" font-weight="700" text-anchor="start">Projection</text>
+  <text class="t" x="536" y="455" fill="#ecebf5" font-size="12.5" font-weight="400" text-anchor="start">A pendant: a cut by agent, context, time and credentials</text>
+  <rect x="856" y="419" width="52" height="20" rx="10" fill="#a7a6c2" fill-opacity=".14" stroke="#a7a6c2" stroke-opacity=".7"/>
+  <text class="t" x="882.0" y="433" fill="#a7a6c2" font-size="10.5" font-weight="600" text-anchor="middle">in part</text>
+  <rect class="card" x="520" y="482" width="400" height="64" rx="12"/>
+  <text class="t" x="536" y="508" fill="#ffc24d" font-size="14" font-weight="700" text-anchor="start">Part and whole</text>
+  <text class="t" x="536" y="529" fill="#ecebf5" font-size="12.5" font-weight="400" text-anchor="start">Many stores composed into one view, and merged back</text>
+  <rect x="856" y="493" width="52" height="20" rx="10" fill="#a7a6c2" fill-opacity=".14" stroke="#a7a6c2" stroke-opacity=".7"/>
+  <text class="t" x="882.0" y="507" fill="#a7a6c2" font-size="10.5" font-weight="600" text-anchor="middle">in part</text>
+  <text class="t" x="480" y="592" fill="#ecebf5" font-size="13.5" font-weight="600" text-anchor="middle">Composable graphs give a holon its boundary. Fluents give it state that changes without conflict.</text>
+  <g class="dot">
+    <circle r="4" fill="#ffc24d"><animateMotion dur="2.2s" repeatCount="indefinite" begin="-0.0s"><mpath href="#h0"/></animateMotion></circle>
+    <circle r="4" fill="#ffc24d"><animateMotion dur="2.4000000000000004s" repeatCount="indefinite" begin="-0.35s"><mpath href="#h1"/></animateMotion></circle>
+    <circle r="4" fill="#ffc24d"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.7s"><mpath href="#h2"/></animateMotion></circle>
+    <circle r="4" fill="#ffc24d"><animateMotion dur="2.8000000000000003s" repeatCount="indefinite" begin="-1.0499999999999998s"><mpath href="#h3"/></animateMotion></circle>
+    <circle r="4" fill="#ffc24d"><animateMotion dur="3.0s" repeatCount="indefinite" begin="-1.4s"><mpath href="#h4"/></animateMotion></circle>
+    <circle r="4" fill="#ffc24d"><animateMotion dur="3.2s" repeatCount="indefinite" begin="-1.75s"><mpath href="#h5"/></animateMotion></circle>
+    </g>
+</svg>
