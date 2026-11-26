@@ -51,28 +51,9 @@ Three ideas shape the six months:
 
 ## Timeline
 
-```mermaid
-gantt
-    dateFormat YYYY-MM-DD
-    axisFormat %b
-    section Quipu
-    Read tail latency                 :2026-12-01, 31d
-    A store per graph                 :2026-12-01, 45d
-    Read standby and stream filters    :2027-01-01, 31d
-    Local sync and merge-back         :2027-01-15, 75d
-    Hybrid search                     :2027-02-01, 28d
-    Data map                          :2027-03-01, 61d
-    section Agents
-    Ephemeral jobs                    :2026-12-01, 62d
-    Camayoc interfaces                :2027-01-01, 31d
-    Yupana grants (advise then enforce) :2027-02-01, 59d
-    Asks from a phone                 :2027-03-01, 31d
-    section Install
-    Nightly channel and auto-install   :2026-12-01, 31d
-    Shantytown on PyPI                :2027-02-01, 28d
-    Domain kits                       :2027-04-01, 61d
-    Debian and Homebrew               :2027-05-01, 31d
-```
+<p align="center">
+  <img src="assets/roadmap/timeline.svg" width="900" alt="Animated timeline, December 2026 to May 2027. Now is December, Next is January and February, Later is March to May. Quipu: faster reads in December; a store per graph from December to mid January; read standby and stream filters in January; local sync from mid January through February, then merge-back in March; search v2 in February; the data map in March and April. Agents: ephemeral jobs in December and January; Camayoc interfaces in January; Yupana grants in advise mode in February, then enforced in March; asks from a phone in March. Install: a nightly channel and auto-install in December; Shantytown on PyPI in February; domain kits in April and May; Debian and Homebrew packages in May."/>
+</p>
 
 ## Now: December 2026
 
