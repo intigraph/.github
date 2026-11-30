@@ -1,7 +1,8 @@
 # Quipu stack roadmap
 
-Last updated 2026-11-26. This is where the work is pointed for the next six months.
-It is a statement of direction. Dates are targets and will move.
+Last updated 2026-11-29. This is where the work is pointed for the next six months,
+with a tentative look at the rest of 2027. It is a statement of direction. Dates are
+targets and will move.
 
 Questions and ideas are welcome in [Discussions](https://github.com/intigraph/community/discussions).
 Bugs and feature requests go on the repository they concern.
@@ -94,6 +95,20 @@ Three ideas shape the six months:
 | Tambo | Debian and Homebrew packages. | [roadmap](https://github.com/intigraph/tambo/blob/main/docs/book/src/roadmap.md) |
 | Whole stack | The clean-machine test grows from the tools to a working crew: the stack, one agent and one domain running in fifteen minutes. | [tambo](https://github.com/intigraph/tambo) |
 
+## Exploring: June to December 2027
+
+Tentative. These are directions being explored, not commitments. They are outside the
+timeline above, and any of them may change shape or be dropped.
+
+| Area | What | Where |
+|---|---|---|
+| Quipu Hub | A place to publish a knowledge store, propose changes to it and compose other people's stores, planned at `hub.intigraph.ai`. GitHub-backed first and public stores only: a store is a repository holding a pendant, and a change is a pull request checked against the store's shapes and merged with Quipu's merge driver. | [quipu](https://github.com/intigraph/quipu) |
+| Camayoc, Quipu | A connector for chat apps (Claude, ChatGPT, Gemini): a small fixed set of tools that route to the commands and competency questions a pendant declares. A first private prototype loads Quipu's own repository pendant and answers its stored questions. | [camayoc](https://github.com/intigraph/camayoc) |
+| Quipu | Pendants carry commands beside their stored questions, so a store describes what it can do as well as what it can answer. | [sharing](https://github.com/intigraph/quipu/blob/main/docs/book/src/sharing/index.md) |
+| Quipu | Signatures on pendants, proposals and decisions as W3C Data Integrity proofs, so anyone can verify them with standard tools. | [signing plane](https://github.com/intigraph/quipu/blob/main/docs/design/signing-plane.md) |
+| Quipu | Composition across stores with trust levels, reviewed concept mappings, and an edit routed back as one proposal to each store that owns the facts. | [cross-store links](https://github.com/intigraph/quipu/blob/main/docs/design/cross-store-links.md) |
+| Whole stack | Per-user access using the read, append, write and control modes from Solid, with policy still aligned to ODRL. | [quipu](https://github.com/intigraph/quipu) |
+
 ## Sources
 
 The ideas above lean on work by others. These are the places to check them.
@@ -102,6 +117,7 @@ The ideas above lean on work by others. These are the places to check them.
 - **Commands.** [W3C Web of Things Thing Description](https://www.w3.org/TR/wot-thing-description/) for the shape of an action; the [Model Context Protocol](https://modelcontextprotocol.io/specification/latest) for tool definitions.
 - **Policy.** [ODRL 2.2](https://www.w3.org/TR/odrl-model/) as the alignment target; [SHACL](https://www.w3.org/TR/shacl/) for shapes.
 - **Receipts.** [PROV-O](https://www.w3.org/TR/prov-o/) and [Verifiable Credential Data Integrity](https://www.w3.org/TR/vc-data-integrity/).
+- **Sharing and access.** [RDF Dataset Canonicalization](https://www.w3.org/TR/rdf-canon/) for a graph's canonical form; [Solid Web Access Control](https://solidproject.org/TR/wac) for access modes; [DCAT](https://www.w3.org/TR/vocab-dcat-3/) for describing a published store.
 - **Quipu itself.** The preprint, [arXiv 2608.16813](https://arxiv.org/abs/2608.16813).
 
 ## How this file is kept
