@@ -1,6 +1,6 @@
 # Quipu stack roadmap
 
-Last updated 2026-11-29. This is where the work is pointed for the next six months,
+Last updated 2026-12-05. This is where the work is pointed for the next six months,
 with a tentative look at the rest of 2027. It is a statement of direction. Dates are
 targets and will move.
 
@@ -82,6 +82,7 @@ Three ideas shape the six months:
 | Desire Path | Feedback as data: missing commands, rejected calls and requests for more access are recorded and grouped, and a repeated pattern becomes a proposal. | [desire-path](https://github.com/intigraph/desire-path) |
 | Camayoc | Connectors that generate infrastructure entities from Terraform and Ansible. | [ingress](https://github.com/intigraph/camayoc/blob/main/docs/design/ingress.md) |
 | Shantytown | Published on PyPI. Tambo installs the crew runner along with the tools. | [shantytown](https://github.com/intigraph/shantytown) |
+| Shantytown | **Jobs placed across hosts.** An ephemeral job can run on any peer host with a free slot, including a Windows machine through WSL2. A host its owner is using takes no new jobs, and a job lost when a host goes away is queued again. | [multi-host](https://github.com/intigraph/shantytown/blob/main/docs/multi-host.md) |
 
 ## Later: March to May 2027
 
@@ -91,6 +92,7 @@ Three ideas shape the six months:
 | Quipu | A data map: Quipu as the catalog of where data lives, with a read-only tool that joins those locations and keeps provenance. | [quipu](https://github.com/intigraph/quipu) |
 | Yupana | Grants enforced. A command that was not granted is absent from the agent's tool list, and every call leaves a signed action record. | [action certification](https://github.com/intigraph/yupana/blob/main/docs/action-certification.md) |
 | Rikuy, Seeds | Asks: a decision for a person as a one-tap card with a default and an expiry. | [rikuy](https://github.com/intigraph/rikuy) |
+| Shantytown, Quipu, Camayoc | **Portable crew.** A named crew member is a record in the graph, not a process on a machine. It can move to another host or another harness and continue from the same memory, work state and last handoff, with its files written from a pendant. A lease keeps one copy running, and the same move restarts a crew member on a standby host when its own host stops. The live conversation does not travel, so sessions are captured at every stop. | [shantytown](https://github.com/intigraph/shantytown), [camayoc](https://github.com/intigraph/camayoc) |
 | Tambo | Domain kits: an interface, its shapes, its stored queries, a policy template and a pendant, installed together. | [tambo](https://github.com/intigraph/tambo) |
 | Tambo | Debian and Homebrew packages. | [roadmap](https://github.com/intigraph/tambo/blob/main/docs/book/src/roadmap.md) |
 | Whole stack | The clean-machine test grows from the tools to a working crew: the stack, one agent and one domain running in fifteen minutes. | [tambo](https://github.com/intigraph/tambo) |
