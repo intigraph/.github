@@ -44,6 +44,11 @@ class ForgeLintTest(unittest.TestCase):
             with self.subTest(snippet=snippet):
                 self.assertEqual(list(findings(snippet, suffix)), [])
 
+    def test_own_sources(self):
+        for path in [Path(__file__), Path(__file__).with_name("forge_lint.py")]:
+            with self.subTest(path=path):
+                self.assertEqual(list(findings(path.read_text(), ".py")), [])
+
     def test_repository(self):
         script = Path(__file__).with_name("forge_lint.py").resolve()
         with tempfile.TemporaryDirectory(dir=".") as tmp:
@@ -69,8 +74,9 @@ class ForgeLintTest(unittest.TestCase):
                               "tests/providers/test_api.py:2"])
             for invalid in [".", "..", "/"]:
                 self.assertEqual(run(invalid).returncode, 2)
-            subprocess.run(["git", "rm", "-qr", "-f", "bin", "tests",
-                            "src/forge/providers_extra"], cwd=root, check=True)
+            for caller in ["bin/check", "tests/providers/test_api.py",
+                           "src/forge/providers_extra/api.py"]:
+                (root / caller).write_text("")
             self.assertEqual(run("src/forge/providers").returncode, 0)
 
 

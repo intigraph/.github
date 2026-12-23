@@ -13,6 +13,7 @@ SOURCE = SHELL | {".py", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx",
                   ".mts", ".cts", ".rs", ".go"}
 NAME = r"(?:github|forgejo|gitlab)"
 STRING = r"""'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`[^`]*`"""
+PYTHON = re.compile(r"(?:'{3}.*?'{3}|\"{3}.*?\"{3})|" + STRING + r"|#[^\n]*", re.S)
 HASH = re.compile(STRING + r"|(?<!\S)#[^\n]*")
 SLASH = re.compile(STRING + r"|//[^\n]*|/\*.*?\*/", re.S)
 LITERAL = "\x01"
@@ -32,7 +33,7 @@ SHELL_COMPARE = re.compile(
 def findings(source, suffix):
     """Mask comments and string contents while preserving line numbers."""
     shell = suffix in SHELL
-    lexer = HASH if shell or suffix == ".py" else SLASH
+    lexer = PYTHON if suffix == ".py" else HASH if shell else SLASH
 
     def mask(match):
         token = match.group()
