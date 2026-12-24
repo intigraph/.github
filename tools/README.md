@@ -40,7 +40,14 @@ their tests outside those directories. Review the diff before updating the pin.
 
 This is a lexical check for literal GitHub, Forgejo and GitLab comparisons,
 ignoring name case. It covers equality, inequality, eq/ne, shell tests and
-simple regex matches, case labels and Rust match arms. It masks ordinary
-comments and strings. It cannot resolve aliases or computed names, and
-complex quoting, embedded code, multiline strings and compound patterns
-can cause missed or spurious findings. Review provider selection separately.
+simple regex matches, case labels, Rust match arms and Rust `matches!` calls.
+It masks ordinary comments and strings. It cannot resolve aliases or computed
+names, and complex quoting, embedded code, multiline strings and compound
+patterns can cause missed or spurious findings. Review provider selection
+separately.
+
+In Rust, a forge name anywhere in a grouped, wrapped or tuple pattern counts,
+and each pattern is reported once, at its first forge name. Names in the
+matched expression, an arm body or a guard call do not count. The lint does
+not cover `if let`, `let else`, `eq_ignore_ascii_case` or names inside a
+top-level struct pattern.

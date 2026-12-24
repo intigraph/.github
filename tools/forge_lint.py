@@ -16,12 +16,19 @@ STRING = r"""'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`[^`]*`"""
 PYTHON = re.compile(r"(?:'{3}.*?'{3}|\"{3}.*?\"{3})|" + STRING + r"|#[^\n]*", re.S)
 HASH = re.compile(STRING + r"|(?<!\S)#[^\n]*")
 SLASH = re.compile(STRING + r"|//[^\n]*|/\*.*?\*/", re.S)
+RUST = re.compile(
+    r"""\bb?r(#*)".*?"\1|"(?:\\.|[^"\\])*"|'(?:\\.[^'\n]*|[^'\\\n])'"""
+    r"|//[^\n]*|/\*.*?\*/", re.S
+)
 LITERAL = "\x01"
 OP = r"(?:[!=]==?|=~|\b(?:eq|ne)\b)"
 CASE = r"\bcase\s+"
 COMPARE = re.compile(
     rf"(?:{OP}\s*|{CASE}){LITERAL}|{LITERAL}\s*(?:{OP}|=>)"
 )
+RUST_COMPARE = re.compile(rf"{OP}\s*{LITERAL}|{LITERAL}\s*{OP}")
+RUST_ATTRIBUTE = re.compile(r"#!?\[(?:[^\[\]]|\[[^\[\]]*\])*\]")
+RUST_MATCHES = re.compile(r"\bmatches\s*!\s*[(\[{]")
 WORD = rf"(?:{LITERAL}|(?<![\w./$-]){NAME}(?![\w./-]))"
 TEST = rf"(?:{OP}|\s=\s|-(?:eq|ne)\b)"
 SHELL_COMPARE = re.compile(
@@ -30,24 +37,77 @@ SHELL_COMPARE = re.compile(
 )
 
 
+def arm_start(code, end):
+    """Walk back from => to the start of its match arm."""
+    depth = 0
+    for index in range(end - 1, -1, -1):
+        char = code[index]
+        if char in ")]":
+            depth += 1
+        elif depth and char in "([":
+            depth -= 1
+        elif not depth and char in "([{},;":
+            return index + 1
+    return 0
+
+
+def macro_pattern(code, start):
+    """Return the bounds of the pattern argument in a matches! call."""
+    depth, comma = 0, None
+    for index in range(start, len(code)):
+        char = code[index]
+        if char in "([{":
+            depth += 1
+        elif char in ")]}":
+            if not depth:
+                return (index if comma is None else comma), index
+            depth -= 1
+        elif char == "," and not depth and comma is None:
+            comma = index + 1
+    return start, start
+
+
+def rust_positions(code):
+    """Locate comparisons and forge names in patterns, once per pattern."""
+    code = RUST_ATTRIBUTE.sub(lambda match: re.sub(r"\S", " ", match[0]), code)
+    found = {match.start() for match in RUST_COMPARE.finditer(code)}
+    patterns = [(arm_start(code, match.start()), match.start())
+                for match in re.finditer("=>", code)]
+    patterns += [macro_pattern(code, match.end())
+                 for match in RUST_MATCHES.finditer(code)]
+    for start, end in patterns:
+        # A guard is an expression, so only its comparisons count.
+        pattern = re.split(r"\bif\b", code[start:end], maxsplit=1)[0]
+        if LITERAL in pattern:
+            found.add(start + pattern.index(LITERAL))
+    return sorted(found)
+
+
 def findings(source, suffix):
     """Mask comments and string contents while preserving line numbers."""
     shell = suffix in SHELL
-    lexer = PYTHON if suffix == ".py" else HASH if shell else SLASH
+    rust = suffix == ".rs"
+    lexer = PYTHON if suffix == ".py" else HASH if shell else RUST if rust else SLASH
 
     def mask(match):
         token = match.group()
         if token.startswith(("#", "//", "/*")):
             return " " + "\n" * token.count("\n")
+        if rust:
+            token = token.strip("br#")  # raw string prefix and hashes
         if re.fullmatch(NAME, token[1:-1], re.I):
             return LITERAL
         return "?" + "\n" * token.count("\n")
 
     code = lexer.sub(mask, source)
-    pattern = SHELL_COMPARE if shell else COMPARE
+    if rust:
+        starts = rust_positions(code)
+    else:
+        pattern = SHELL_COMPARE if shell else COMPARE
+        starts = (match.start() + len(match[0]) - len(match[0].lstrip())
+                  for match in pattern.finditer(code))
     line, offset = 1, 0
-    for match in pattern.finditer(code):
-        start = match.start() + len(match[0]) - len(match[0].lstrip())
+    for start in starts:
         line += code.count("\n", offset, start)
         offset = start
         yield line
