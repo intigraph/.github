@@ -1,0 +1,116 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check Markdown links to local files and parse SVG files
+        shell: python3 {0}
+        run: |
+          import re
+          import subprocess
+          import sys
+          import xml.etree.ElementTree as ET
+          from html import unescape
+          from pathlib import Path
+          from urllib.parse import unquote
+
+          # Inline links and images, reference definitions, quoted HTML attributes.
+          LINKS = re.compile(
+              r"""\]\(\s*(?:<([^<>\n]*)>|((?:[^\s()]|\([^\s()]*\))+))"""
+              r"""|^[ ]{0,3}\[[^\]\n]+\]:\s*(?:<([^<>\n]*)>|(\S+))"""
+              r"""|\b(?:src|href)\s*=\s*(?:"([^"]*)"|'([^']*)')""",
+              re.MULTILINE | re.IGNORECASE)
+          SRCSET = re.compile(r"""\bsrcset\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.IGNORECASE)
+          # Examples inside code are not links.
+          CODE = re.compile(
+              r"^[ ]{0,3}(`{3,}|~{3,})[^\n]*\n.*?(?:^[ ]{0,3}\1[`~]*[ \t]*$|\Z)"
+              r"|(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n).)+?(?<!`)\2(?!`)",
+              re.MULTILINE | re.DOTALL)
+
+          root = Path.cwd().resolve()
+          listed = subprocess.run(["git", "ls-files", "-z"], check=True, stdout=subprocess.PIPE)
+          files = [Path(name) for name in listed.stdout.decode().split("\0") if name]
+          markdown = [f for f in files if f.suffix.lower() in (".md", ".markdown")]
+          svgs = [f for f in files if f.suffix.lower() == ".svg"]
+          errors = []
+          local = 0
+
+          for file in markdown:
+              text = CODE.sub("", file.read_text(encoding="utf-8"))
+              targets = ["".join(filter(None, groups)) for groups in LINKS.findall(text)]
+              for groups in SRCSET.findall(text):
+                  targets += [c.split()[0] for c in "".join(groups).split(",") if c.strip()]
+              for target in targets:
+                  target = unescape(target.strip())
+                  if re.match(r"[a-z][a-z0-9+.-]*:|//", target, re.IGNORECASE):
+                      continue
+                  path = unquote(re.split(r"[?#]", target)[0])
+                  if not path:
+                      continue
+                  local += 1
+                  base = root if path.startswith("/") else root / file.parent
+                  found = (base / path.lstrip("/")).resolve()
+                  if not found.is_relative_to(root) or not found.exists():
+                      errors.append(f"{str(file)!r} names a missing file: {target!r}")
+
+          for file in svgs:
+              try:
+                  ET.parse(file)
+              except (ET.ParseError, OSError, ValueError, LookupError) as error:
+                  errors.append(f"{str(file)!r} is not well-formed XML: {str(error)!r}")
+
+          print(f"{len(markdown)} Markdown files, {local} local links, {len(svgs)} SVG files")
+          for error in errors:
+              print("ERROR:", error)
+          sys.exit(bool(errors))
+
+      - name: Run Python tests
+        shell: python3 {0}
+        run: |
+          import sys
+          import unittest
+          from pathlib import Path
+
+          class Result(unittest.TextTestResult):
+              def startTestRun(self):
+                  super().startTestRun()
+                  self.executed = set()
+
+              def startTest(self, test):
+                  super().startTest(test)
+                  self.executed.add(test.id())
+
+              def addSkip(self, test, reason):
+                  super().addSkip(test, reason)
+                  self.executed.discard(test.id())
+
+          files = sorted(Path("tools").glob("test_*.py"))
+          total = 0
+          failed = False
+          for file in files:
+              print(f"== {str(file)!r}", flush=True)
+              suite = unittest.TestLoader().discover("tools", pattern=file.name)
+              result = unittest.TextTestRunner(
+                  stream=sys.stdout, verbosity=2, resultclass=Result).run(suite)
+              total += len(result.executed)
+              failed |= not result.wasSuccessful()
+              if not result.executed:
+                  print(f"ERROR: {str(file)!r} executed 0 tests")
+                  failed = True
+
+          print(f"{len(files)} test files, {total} tests executed")
+          sys.exit(failed)
